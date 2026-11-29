@@ -74,8 +74,11 @@ header nav a:focus {
   font-size: 14px;
   gap: 3px;
   text-align: center;
+  transition: ease 0.3s all;
 }
-.signin-btn:hover {
+.signin-btn:hover,
+.signin-btn:active,
+.signin-btn:focus {
   background-color: #aa2325;
 }
 .nav-item {
@@ -139,4 +142,13 @@ header nav a:focus {
 .nav-item:hover .classes-dropdown-links,
 .nav-item:hover .events-dropdown-links {
   display: flex;
+}
+
+@media (max-width: 1024px) {
+  .header {
+    width: 900px;
+  }
+  header nav a {
+    font-size: 15px;
+  }
 }

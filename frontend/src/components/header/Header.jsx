@@ -23,9 +23,9 @@ function Header() {
                 </span>
               </NavLink>
               <div className="about-dropdown-links">
-                <NavLink>Our Mission</NavLink>
-                <NavLink>Our Vision</NavLink>
-                <NavLink>Our Core values</NavLink>
+                <NavLink>Our mission</NavLink>
+                <NavLink>Our vision</NavLink>
+                <NavLink>Our core values</NavLink>
               </div>
             </div>
             <div className="nav-item">
@@ -65,10 +65,10 @@ function Header() {
                 <NavLink>Available events </NavLink>
               </div>
             </div>
-            <NavLink>Contact Us</NavLink>
+            <NavLink>Contact</NavLink>
           </nav>
           <button className="signin-btn">
-            <span className="material-symbols-outlined">person</span>
+            <i className="fa-regular fa-user"></i>
             Sign in
           </button>
         </div>
