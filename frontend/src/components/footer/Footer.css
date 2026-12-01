@@ -109,3 +109,33 @@ footer ul {
     width: 300px;
   }
 }
+
+@media (max-width: 768px) {
+  footer {
+    width: 100%;
+  }
+  .footer {
+    width: 90%;
+  }
+  .subscribe-cont {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+    padding-bottom: 50px;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .links-1 {
+    align-items: center;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .policies {
+    width: auto;
+  }
+}

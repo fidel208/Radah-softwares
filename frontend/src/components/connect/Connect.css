@@ -13,6 +13,7 @@ section {
   align-items: center;
   height: 100%;
   gap: 8px;
+  text-align: center;
 }
 #connect-top {
   font-size: 25px;
@@ -37,5 +38,11 @@ section {
 @media (max-width: 1024px) {
   .connect {
     width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .connect {
+    width: 95%;
   }
 }
