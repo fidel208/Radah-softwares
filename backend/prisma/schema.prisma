@@ -11,3 +11,11 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Client {
+  clientId String  @id @default(uuid())
+  name     String
+  email    String  @unique
+  password String?
+  googleId String? @unique
+}

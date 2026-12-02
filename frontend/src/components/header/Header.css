@@ -37,7 +37,7 @@ header a {
   height: 40px;
   box-shadow: 0 0 2p white;
   border-radius: 4px;
-  background-image: url(../../../public/Radah-logo.svg);
+  background-image: url(../../../Radah-logo.svg);
   background-position: center;
   background-size: cover;
 }
@@ -63,25 +63,94 @@ header nav a:active {
 .signin-btn {
   padding: 10px;
   border-radius: 7px;
-  background-color: #e32f33;
+  background-color: #639cc5;
   color: white;
   border: none;
   outline: none;
   height: 35px;
-  width: 100px;
+  width: 120px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  gap: 3px;
+  font-size: 15px;
+  gap: 5px;
   text-align: center;
   transition: ease 0.3s all;
+}
+.signin-btn i {
+  font-size: 15px;
 }
 .signin-btn:hover,
 .signin-btn:active,
 .signin-btn:focus {
-  background-color: #aa2325;
+  background-color: #2f6185;
+}
+.signin-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.user-menu:hover .dropdown-arrow {
+  transform: rotate(-90deg);
+}
+.user-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  padding: 10px 5px;
+  background-color: white;
+  border: solid 1px #639cc5;
+  width: 180px;
+  gap: 8px;
+  flex-direction: column;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.user-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+.user-menu:hover .user-dropdown {
+  display: flex;
+}
+.user-dropdown a,
+.user-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: #03203d;
+  font-size: 15px;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+}
+.user-dropdown a:hover {
+  background-color: #03203d;
+  color: white;
+}
+.user-logout-btn:hover {
+  background-color: #e32f33;
+  color: white;
 }
 .nav-item {
   position: relative;
@@ -207,15 +276,11 @@ header nav a:active {
 .header-aside nav a:focus {
   background-color: #2c475a;
 }
-#logout-link {
-  display: flex;
-  text-decoration: none;
-  align-self: center;
-  width: 100%;
-}
-#logout-link button {
+#logout-link,
+#login-link {
   display: flex;
   flex-direction: row;
+  align-self: center;
   width: 100%;
   height: 50px;
   align-items: center;
@@ -223,16 +288,34 @@ header nav a:active {
   gap: 5px;
   font-size: 18px;
   border-radius: 8px;
-  color: red;
-  background-color: #ffb1b1;
   border: none;
   outline: none;
+  cursor: pointer;
+}
+#logout-link {
+  color: red;
+  background-color: #ffb1b1;
+}
+#login-link {
+  color: white;
+  background-color: #639cc5;
+}
+#login-link:hover {
+  background-color: #2f6185;
+}
+#aside-client-name {
+  font-size: 15px;
+}
+#aside-client-email {
+  font-size: 11px;
+  color: rgb(212, 210, 210);
+}
+#phone-user-icon {
+  font-size: 25px;
 }
 .auth-overlay {
   z-index: 1000;
   background-color: rgba(0, 0, 0, 0.5);
-  justify-content: flex-start;
-  align-items: left;
   width: 100%;
   height: 100dvh;
   display: flex;
@@ -274,7 +357,7 @@ header nav a:active {
 .register-container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 15px;
   width: 100%;
 }
 .modal-top {
@@ -299,7 +382,7 @@ header nav a:active {
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
 }
 .login-top h2,
 .register-top h2 {
@@ -406,6 +489,12 @@ header nav a:active {
 #switch a {
   color: #168fe6;
 }
+#auth-errors {
+  color: rgb(252, 74, 74);
+  font-size: 14px;
+  padding: 0;
+  margin: 0;
+}
 
 @media (max-width: 1024px) {
   .header {
@@ -446,7 +535,11 @@ header nav a:active {
     gap: 10px;
   }
   .signin-btn {
-    width: 80px;
+    width: 100px;
+  }
+  .user-menu:hover .user-dropdown,
+  .user-menu .dropdown-arrow {
+    display: none;
   }
   .header-aside-overlay {
     display: flex;
@@ -460,5 +553,8 @@ header nav a:active {
   }
   .header-aside-top {
     height: 8dvh;
+  }
+  .auth-modal {
+    width: 80%;
   }
 }

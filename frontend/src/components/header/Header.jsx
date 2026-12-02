@@ -1,33 +1,100 @@
 import React, { useState } from "react";
 import "./Header.css";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 
 function Header() {
   const [asideModal, setAsideModal] = useState(false);
   const handleHeaderAside = () => {
-    if (asideModal === true) {
-      setAsideModal(false);
-    } else {
-      setAsideModal(true);
-    }
+    setAsideModal((prev) => !prev);
   };
 
   const [authModal, setAuthModal] = useState(false);
   const handleAuthModal = () => {
-    if (authModal === true) {
-      setAuthModal(false);
-    } else {
-      setAuthModal(true);
-    }
+    setError("");
+    setLoading(false);
+    setAuthModal((prev) => !prev);
   };
 
   const [authScreen, setAuthScreen] = useState("login");
   const handleCustomerAuth = () => {
-    if (authScreen === "login") {
-      setAuthScreen("register");
-    } else {
-      setAuthScreen("login");
+    setError("");
+    setAuthScreen((prev) => (prev === "login" ? "register" : "login"));
+  };
+
+  const { client, login, register, logout } = useAuth();
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [registerName, setRegisterName] = useState("");
+  const [registerEmail, setRegisterEmail] = useState("");
+  const [registerPassword, setRegisterPassword] = useState("");
+  const [showLoginPass, setShowLoginPass] = useState(false);
+  const [showRegisterPass, setShowRegisterPass] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const getApiErrorMessage = (err, fallback) => {
+    const data = err.response?.data;
+    if (Array.isArray(data?.errors) && data.errors.length > 0) {
+      return data.errors[0].msg || data.errors[0].message || fallback;
     }
+    if (!err.response && err.request) {
+      return "Cannot reach the server. Please make sure the backend is running.";
+    }
+    return data?.message || data?.error || fallback;
+  };
+
+  const resetAuthForm = () => {
+    setLoginEmail("");
+    setLoginPassword("");
+    setRegisterName("");
+    setRegisterEmail("");
+    setRegisterPassword("");
+    setError("");
+    setLoading(false);
+    setAuthModal(false);
+    navigate("/");
+  };
+
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      await login(loginEmail, loginPassword);
+      resetAuthForm();
+    } catch (err) {
+      setLoading(false);
+      setError(getApiErrorMessage(err, "Invalid email or password."));
+    }
+  };
+
+  const handleRegisterSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    try {
+      await register(registerName, registerEmail, registerPassword);
+      resetAuthForm();
+    } catch (err) {
+      setLoading(false);
+      setError(getApiErrorMessage(err, "Registration failed."));
+    }
+  };
+
+  const handleGoogleAuth = () => {
+    window.location.href = `${API_BASE_URL}/api/auth/google`;
+  };
+
+  const handleLogout = () => {
+    logout();
+    setAsideModal(false);
+    navigate("/");
   };
 
   return (
@@ -42,7 +109,7 @@ function Header() {
             >
               <i className="fa-solid fa-bars"></i>
             </button>
-            <Link>
+            <Link to="/">
               <div className="logo"></div>
               <h1>Radah Softwares</h1>
             </Link>
@@ -57,9 +124,9 @@ function Header() {
                 </span>
               </NavLink>
               <div className="about-dropdown-links">
-                <NavLink>Our mission</NavLink>
-                <NavLink>Our vision</NavLink>
-                <NavLink>Our core values</NavLink>
+                <NavLink to={"/about"}>Our mission</NavLink>
+                <NavLink to={"/about"}>Our vision</NavLink>
+                <NavLink to={"/about"}>Our core values</NavLink>
               </div>
             </div>
             <div className="nav-item">
@@ -70,9 +137,9 @@ function Header() {
                 </span>
               </NavLink>
               <div className="services-dropdown-links">
-                <NavLink>Web development</NavLink>
-                <NavLink>App development</NavLink>
-                <NavLink>Graphic design</NavLink>
+                <NavLink to={"/services"}>Web development</NavLink>
+                <NavLink to={"/services"}>App development</NavLink>
+                <NavLink to={"/services"}>Graphic design</NavLink>
               </div>
             </div>
             <div className="nav-item">
@@ -83,8 +150,8 @@ function Header() {
                 </span>
               </NavLink>
               <div className="classes-dropdown-links">
-                <NavLink>Coding classes</NavLink>
-                <NavLink>Computer classes</NavLink>
+                <NavLink to={"/classes"}>Coding classes</NavLink>
+                <NavLink to={"/classes"}>Computer classes</NavLink>
               </div>
             </div>
             <div className="nav-item">
@@ -95,20 +162,47 @@ function Header() {
                 </span>
               </NavLink>
               <div className="events-dropdown-links">
-                <NavLink>Host an event</NavLink>
-                <NavLink>Available events </NavLink>
+                <NavLink to={"/events"}>Host an event</NavLink>
+                <NavLink to={"/events"}>Available events </NavLink>
               </div>
             </div>
             <NavLink to={"/contact"}>Contact</NavLink>
           </nav>
-          <button
-            className="signin-btn"
-            type="button"
-            onClick={handleAuthModal}
-          >
-            <i className="fa-regular fa-user"></i>
-            Sign in
-          </button>
+          {client ? (
+            <div className="user-menu">
+              <button className="signin-btn" type="button">
+                <i className="fa-regular fa-user"></i>
+                <span className="signin-name">{client.name}</span>
+                <span className="material-symbols-outlined dropdown-arrow">
+                  keyboard_arrow_down
+                </span>
+              </button>
+              <div className="user-dropdown">
+                <NavLink to="/profile">
+                  <span className="material-symbols-outlined">person</span>
+                  Profile
+                </NavLink>
+                <button
+                  type="button"
+                  className="user-logout-btn"
+                  onClick={handleLogout}
+                >
+                  <span className="material-symbols-outlined">logout</span>
+                  Sign out
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              className="signin-btn"
+              type="button"
+              onClick={handleAuthModal}
+              title="Click to sign in"
+            >
+              <i className="fa-regular fa-user"></i>
+              Sign in
+            </button>
+          )}
         </div>
       </header>
       {asideModal && (
@@ -116,7 +210,15 @@ function Header() {
           <div className="header-aside" onClick={(e) => e.stopPropagation()}>
             <div className="header-aside-top">
               <span>
-                <i className="fa-regular fa-user"></i> Guest
+                <i className="fa-regular fa-user" id="phone-user-icon"></i>{" "}
+                {client ? (
+                  <div>
+                    <p id="aside-client-name">{client.name}</p>
+                    <p id="aside-client-email">{client.email}</p>
+                  </div>
+                ) : (
+                  <p>Guest</p>
+                )}
               </span>
               <button
                 className="menu-btn"
@@ -127,41 +229,52 @@ function Header() {
               </button>
             </div>
             <nav>
-              <NavLink>
+              <NavLink to={"/"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">home</span>Home
               </NavLink>
-              <NavLink>
+              <NavLink to={"/about"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">info</span>About us
               </NavLink>
-              <NavLink>
+              <NavLink to={"/about"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">history</span>Our
                 history
               </NavLink>
-              <NavLink>
+              <NavLink to={"/services"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">code_xml</span>
                 Services
               </NavLink>
-              <NavLink>
+              <NavLink to={"/services"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">palette</span>
                 Graphic design
               </NavLink>
-              <NavLink>
+              <NavLink to={"/classes"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">school</span>Classes
               </NavLink>
-              <NavLink>
+              <NavLink to={"/events"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">event</span>Events
               </NavLink>
-              <NavLink>
+              <NavLink to={"/contact"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">phone_in_talk</span>
                 Contact us
               </NavLink>
             </nav>
-            <Link id="logout-link">
-              <button>
+            {client ? (
+              <button id="logout-link" type="button" onClick={handleLogout}>
                 <span className="material-symbols-outlined">logout</span>Sign
                 out
               </button>
-            </Link>
+            ) : (
+              <button
+                id="login-link"
+                type="button"
+                onClick={() => {
+                  handleHeaderAside();
+                  handleAuthModal();
+                }}
+              >
+                <span className="material-symbols-outlined">login</span>Sign in
+              </button>
+            )}
           </div>
         </div>
       )}
@@ -174,7 +287,7 @@ function Header() {
                 type="button"
                 onClick={handleAuthModal}
               >
-                <span class="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined">close</span>
               </button>
             </div>
             {authScreen === "login" && (
@@ -184,7 +297,8 @@ function Header() {
                   <h2>Welcome back</h2>
                   <p>Login in to access your account</p>
                 </div>
-                <form>
+                <form onSubmit={handleLoginSubmit}>
+                  {error && <p id="auth-errors">{error}</p>}
                   <div className="form-div">
                     <label htmlFor="login-email">Email address</label>
                     <span className="form-span">
@@ -194,54 +308,72 @@ function Header() {
                         name="login-email"
                         id="login-email"
                         placeholder="your@email.com"
+                        autoComplete="email"
+                        value={loginEmail}
+                        onChange={(e) => setLoginEmail(e.target.value)}
+                        required
                       />
                     </span>
                   </div>
                   <div className="form-div">
-                    <label htmlFor="password">Password</label>
+                    <label htmlFor="login-password">Password</label>
                     <span className="form-span">
                       <span className="material-symbols-outlined">lock</span>
                       <input
-                        type="password"
+                        type={showLoginPass ? "text" : "password"}
                         name="login-password"
                         id="login-password"
                         placeholder="Enter your password"
+                        autoComplete="current-password"
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        required
                       />
                     </span>
                   </div>
                   <span id="show-span">
-                    <input type="checkbox" name="check" id="check" />
-                    <label htmlFor="check">Show password</label>
+                    <input
+                      type="checkbox"
+                      name="login-check"
+                      id="login-check"
+                      checked={showLoginPass}
+                      onChange={() => setShowLoginPass((prev) => !prev)}
+                    />
+                    <label htmlFor="login-check">Show password</label>
                   </span>
-                  <button id="form-btn">Login</button>
+                  <button id="form-btn" type="submit" disabled={loading}>
+                    {loading ? "Logging in..." : "Login"}
+                  </button>
                 </form>
                 <div className="auth-separator">
                   <p>or continue with</p>
                 </div>
-                <Link>
-                  <button id="google-btn">
-                    {" "}
-                    <svg width="20" height="20" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                      />
-                    </svg>
-                    Continue with Google
-                  </button>
-                </Link>
+                <button
+                  id="google-btn"
+                  type="button"
+                  onClick={handleGoogleAuth}
+                >
+                  {" "}
+                  <svg width="20" height="20" viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                    />
+                  </svg>
+                  Continue with Google
+                </button>
                 <p id="switch">
                   Don't have an account?
                   <a
@@ -263,7 +395,8 @@ function Header() {
                   <h2>Create an account</h2>
                   <p>Fill in your details to create an account</p>
                 </div>
-                <form>
+                <form onSubmit={handleRegisterSubmit}>
+                  {error && <p id="auth-errors">{error}</p>}
                   <div className="form-div">
                     <label htmlFor="register-name">Full name</label>
                     <span className="form-span">
@@ -273,6 +406,9 @@ function Header() {
                         name="register-name"
                         id="register-name"
                         placeholder="eg. Fidel Muthomi"
+                        value={registerName}
+                        onChange={(e) => setRegisterName(e.target.value)}
+                        required
                       />
                     </span>
                   </div>
@@ -285,6 +421,9 @@ function Header() {
                         name="register-email"
                         id="register-email"
                         placeholder="your@email.com"
+                        value={registerEmail}
+                        onChange={(e) => setRegisterEmail(e.target.value)}
+                        required
                       />
                     </span>
                   </div>
@@ -293,48 +432,63 @@ function Header() {
                     <span className="form-span">
                       <span className="material-symbols-outlined">lock</span>
                       <input
-                        type="password"
+                        type={showRegisterPass ? "text" : "password"}
                         name="register-password"
                         id="register-password"
-                        placeholder="Enter your password"
+                        placeholder="Enter your password (min 6 characters)"
+                        autoComplete="new-password"
+                        minLength={6}
+                        value={registerPassword}
+                        onChange={(e) => setRegisterPassword(e.target.value)}
+                        required
                       />
                     </span>
                   </div>
                   <span id="show-span">
-                    <input type="checkbox" name="check" id="check" />
-                    <label htmlFor="check">Show password</label>
+                    <input
+                      type="checkbox"
+                      name="register-check"
+                      id="register-check"
+                      checked={showRegisterPass}
+                      onChange={() => setShowRegisterPass((prev) => !prev)}
+                    />
+                    <label htmlFor="register-check">Show password</label>
                   </span>
-                  <button id="form-btn">Create an account</button>
+                  <button id="form-btn" type="submit" disabled={loading}>
+                    {loading ? "Creating account..." : "Create an account"}
+                  </button>
                 </form>
                 <div className="auth-separator">
                   <p>or continue with</p>
                 </div>
-                <Link>
-                  <button id="google-btn">
-                    {" "}
-                    <svg width="20" height="20" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                      />
-                    </svg>
-                    Continue with Google
-                  </button>
-                </Link>
+                <button
+                  id="google-btn"
+                  type="button"
+                  onClick={handleGoogleAuth}
+                >
+                  {" "}
+                  <svg width="20" height="20" viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                    />
+                  </svg>
+                  Continue with Google
+                </button>
                 <p id="switch">
-                  Alrady have an account?
+                  Already have an account?
                   <a
                     href=""
                     onClick={(e) => {

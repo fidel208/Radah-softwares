@@ -1,11 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Router,
-  RouterProvider,
-  createBrowserRouter,
-  Outlet,
-} from "react-router-dom";
+import { RouterProvider, createBrowserRouter, Outlet } from "react-router-dom";
 import "./index.css";
 import Home from "./pages/home/Home";
 import About from "./pages/about/About";
@@ -13,7 +8,11 @@ import Services from "./pages/services/Services";
 import Classes from "./pages/classes/Classes";
 import Events from "./pages/events/Events";
 import Contact from "./pages/contact/Contact";
+import NotFound from "./pages/notFound/NotFound";
+
+import AuthCallback from "./pages/auth/AuthCallback";
 import RouteHandler from "./components/routes/RouteHandler";
+import { AuthProvider } from "./context/AuthContext";
 
 function RootLayout() {
   return (
@@ -35,12 +34,16 @@ const router = createBrowserRouter([
       { path: "/classes", element: <Classes /> },
       { path: "/events", element: <Events /> },
       { path: "/contact", element: <Contact /> },
+      { path: "/auth/callback", element: <AuthCallback /> },
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );

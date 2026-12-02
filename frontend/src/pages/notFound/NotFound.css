@@ -1,0 +1,50 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+}
+.error-div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 70dvh;
+  align-items: center;
+  justify-content: center;
+}
+.error-div h1 {
+  font-size: 35px;
+  margin: 0;
+}
+.error-div p {
+  font-size: 30px;
+  margin: 0;
+}
+.error-div button {
+  width: 150px;
+  height: 40px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  color: white;
+  background-color: #e32f33;
+  margin-top: 5px;
+  transition: ease 0.5s all;
+}
+.error-div button:hover,
+.error-div button:active,
+.error-div button:focus {
+  background-color: #881d1f;
+}
+
+@media (max-width: 768px) {
+  .error-div h1 {
+    font-size: 25px;
+  }
+  .error-div p {
+    font-size: 20px;
+  }
+  .error-div button {
+    width: 100px;
+    font-size: 15px;
+  }
+}
