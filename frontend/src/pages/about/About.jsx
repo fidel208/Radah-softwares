@@ -7,6 +7,7 @@ function About() {
   return (
     <>
       <Header />
+      <div className="about"></div>
       <Connect />
       <Footer />
     </>

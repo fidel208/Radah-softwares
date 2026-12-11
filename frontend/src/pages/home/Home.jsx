@@ -7,6 +7,7 @@ function Home() {
   return (
     <>
       <Header />
+      <div className="home"></div>
       <Connect />
       <Footer />
     </>

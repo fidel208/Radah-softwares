@@ -65,7 +65,7 @@ footer ul {
 }
 .sub-cont button:hover,
 .sub-cont button:focus,
-.sub-cont button:active {
+.sub-cont button.active {
   background-color: #2f6185;
 }
 .footer-links {

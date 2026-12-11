@@ -7,6 +7,7 @@ function Classes() {
   return (
     <>
       <Header />
+      <div className="classes"></div>
       <Connect />
       <Footer />
     </>

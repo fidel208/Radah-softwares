@@ -3,34 +3,32 @@ import { useLocation } from "react-router-dom";
 
 const ROUTE_META = {
   "/": {
-    title: "Radah Softwares - Home",
-    description:
-      "Book local transit, private rides, car rentals, and carrier services across Kwale County with Mobilix Kenya.",
+    title: "Radah Softwares - Built to move your forward",
+    description: "",
   },
   "/about": {
-    title: "Radah Softwares - About us",
-    description:
-      "Learn about Mobilix, our mission to simplify local transit, private bookings, and vehicle rentals in Kwale County.",
+    title: "About us",
+    description: "",
   },
   "/services": {
-    title: "Radah Softwares - Services",
-    description:
-      "Explore Mobilix local transit, private bookings, car hire, and carrier services across Kwale County.",
+    title: "Our services",
+    description: "",
   },
   "/classes": {
-    title: "Radah Softwares - Classes",
-    description:
-      "View, manage, and verify your Mobilix transit and booking tickets online.",
+    title: "Classes",
+    description: "",
   },
   "/events": {
-    title: "Radah Softwares - Events",
-    description:
-      "Reserve rides, private vehicles, and carrier services quickly with Mobilix online booking.",
+    title: "Radah events",
+    description: "",
   },
   "/contact": {
-    title: "Radah Softwares - Contact us",
-    description:
-      "Get in touch with Mobilix Kenya for ride inquiries, fleet rentals, and customer support.",
+    title: "Contact us",
+    description: "",
+  },
+  "/policies": {
+    title: "Our policies",
+    description: "",
   },
 };
 

@@ -57,7 +57,7 @@ header nav a {
   padding: 10px;
 }
 header nav a:hover,
-header nav a:active {
+header nav a.active {
   color: #639cc5;
 }
 .signin-btn {
@@ -272,7 +272,7 @@ header nav a:active {
   align-items: center;
 }
 .header-aside nav a:hover,
-.header-aside nav a:active,
+.header-aside nav a.active,
 .header-aside nav a:focus {
   background-color: #2c475a;
 }

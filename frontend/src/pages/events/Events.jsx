@@ -7,6 +7,7 @@ function Events() {
   return (
     <>
       <Header />
+      <div className="events"></div>
       <Connect />
       <Footer />
     </>

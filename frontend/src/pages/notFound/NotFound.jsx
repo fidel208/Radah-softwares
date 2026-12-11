@@ -7,8 +7,8 @@ import "./NotFound.css";
 function NotFound() {
   return (
     <>
+      <Header />
       <div className="not-found">
-        <Header />
         <div className="error-div">
           <h1>Error 404</h1>
           <p>Page not found</p>
@@ -16,8 +16,8 @@ function NotFound() {
             <button>Go home</button>
           </Link>
         </div>
-        <Footer />
       </div>
+      <Footer />
     </>
   );
 }

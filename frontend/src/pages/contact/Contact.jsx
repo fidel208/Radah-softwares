@@ -7,6 +7,7 @@ function Contact() {
   return (
     <>
       <Header />
+      <div className="contact"></div>
       <Connect />
       <Footer />
     </>

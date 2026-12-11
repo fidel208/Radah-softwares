@@ -9,6 +9,7 @@ import Classes from "./pages/classes/Classes";
 import Events from "./pages/events/Events";
 import Contact from "./pages/contact/Contact";
 import NotFound from "./pages/notFound/NotFound";
+import Policies from "./pages/policies/Policies";
 
 import AuthCallback from "./pages/auth/AuthCallback";
 import RouteHandler from "./components/routes/RouteHandler";
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
       { path: "/events", element: <Events /> },
       { path: "/contact", element: <Contact /> },
       { path: "/auth/callback", element: <AuthCallback /> },
+      { path: "/policies", element: <Policies /> },
       { path: "*", element: <NotFound /> },
     ],
   },

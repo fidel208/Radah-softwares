@@ -90,9 +90,9 @@ function Footer() {
               reserved.
             </p>
             <div className="policies">
-              <Link>Privacy policy</Link>
-              <Link>Terms of service</Link>
-              <Link>Cookies policy</Link>
+              <Link to={"/policies"}>Privacy policy</Link>
+              <Link to={"/policies"}>Terms of service</Link>
+              <Link to={"/policies"}>Cookies policy</Link>
             </div>
           </div>
         </div>

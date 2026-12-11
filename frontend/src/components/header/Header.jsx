@@ -435,7 +435,7 @@ function Header() {
                         type={showRegisterPass ? "text" : "password"}
                         name="register-password"
                         id="register-password"
-                        placeholder="Enter your password (min 6 characters)"
+                        placeholder="Enter your password"
                         autoComplete="new-password"
                         minLength={6}
                         value={registerPassword}
