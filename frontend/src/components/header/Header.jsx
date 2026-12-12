@@ -124,9 +124,9 @@ function Header() {
                 </span>
               </NavLink>
               <div className="about-dropdown-links">
-                <NavLink to={"/about"}>Our mission</NavLink>
-                <NavLink to={"/about"}>Our vision</NavLink>
-                <NavLink to={"/about"}>Our core values</NavLink>
+                <Link to={"/about/mission"}>Our mission</Link>
+                <Link to={"/about/vision"}>Our vision</Link>
+                <Link to={"/about/values"}>Our core values</Link>
               </div>
             </div>
             <div className="nav-item">
@@ -137,9 +137,9 @@ function Header() {
                 </span>
               </NavLink>
               <div className="services-dropdown-links">
-                <NavLink to={"/services"}>Web development</NavLink>
-                <NavLink to={"/services"}>App development</NavLink>
-                <NavLink to={"/services"}>Graphic design</NavLink>
+                <Link to={"/services/web-development"}>Web development</Link>
+                <Link to={"/services/app-development"}>App development</Link>
+                <Link to={"/services/graphic-design"}>Graphic design</Link>
               </div>
             </div>
             <div className="nav-item">
@@ -150,8 +150,8 @@ function Header() {
                 </span>
               </NavLink>
               <div className="classes-dropdown-links">
-                <NavLink to={"/classes"}>Coding classes</NavLink>
-                <NavLink to={"/classes"}>Computer classes</NavLink>
+                <Link to={"/classes/coding"}>Coding classes</Link>
+                <Link to={"/classes/computer"}>Computer classes</Link>
               </div>
             </div>
             <div className="nav-item">
@@ -162,8 +162,8 @@ function Header() {
                 </span>
               </NavLink>
               <div className="events-dropdown-links">
-                <NavLink to={"/events"}>Host an event</NavLink>
-                <NavLink to={"/events"}>Available events </NavLink>
+                <Link to={"/events/host"}>Host an event</Link>
+                <Link to={"/events/available"}>Available events </Link>
               </div>
             </div>
             <NavLink to={"/contact"}>Contact</NavLink>
@@ -233,17 +233,27 @@ function Header() {
                 <span className="material-symbols-outlined">home</span>Home
               </NavLink>
               <NavLink to={"/about"} onClick={handleHeaderAside}>
-                <span className="material-symbols-outlined">info</span>About us
-              </NavLink>
-              <NavLink to={"/about"} onClick={handleHeaderAside}>
                 <span className="material-symbols-outlined">history</span>Our
                 history
               </NavLink>
-              <NavLink to={"/services"} onClick={handleHeaderAside}>
+              <NavLink
+                to={"/services/web-development"}
+                onClick={handleHeaderAside}
+              >
                 <span className="material-symbols-outlined">code_xml</span>
-                Services
+                Web development
               </NavLink>
-              <NavLink to={"/services"} onClick={handleHeaderAside}>
+              <NavLink
+                to={"/services/app-development"}
+                onClick={handleHeaderAside}
+              >
+                <span className="material-symbols-outlined">mobile</span>
+                App development
+              </NavLink>
+              <NavLink
+                to={"/services/graphic-design"}
+                onClick={handleHeaderAside}
+              >
                 <span className="material-symbols-outlined">palette</span>
                 Graphic design
               </NavLink>
@@ -437,7 +447,7 @@ function Header() {
                         id="register-password"
                         placeholder="Enter your password"
                         autoComplete="new-password"
-                        minLength={6}
+                        minLength={8}
                         value={registerPassword}
                         onChange={(e) => setRegisterPassword(e.target.value)}
                         required
@@ -445,14 +455,10 @@ function Header() {
                     </span>
                   </div>
                   <span id="show-span">
-                    <input
-                      type="checkbox"
-                      name="register-check"
-                      id="register-check"
-                      checked={showRegisterPass}
-                      onChange={() => setShowRegisterPass((prev) => !prev)}
-                    />
-                    <label htmlFor="register-check">Show password</label>
+                    <input type="checkbox" name="agree" id="agree" required />
+                    <label htmlFor="agree">
+                      Agree to <a href="">terms and conditions</a>
+                    </label>
                   </span>
                   <button id="form-btn" type="submit" disabled={loading}>
                     {loading ? "Creating account..." : "Create an account"}

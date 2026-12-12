@@ -42,16 +42,18 @@ function Footer() {
               <h2>Explore</h2>
               <ul>
                 <li>
-                  <Link>Web development</Link>
+                  <Link to={"/services/web-development"}>Web development</Link>
                 </li>
                 <li>
-                  <Link>Application development</Link>
+                  <Link to={"/services/app-development"}>
+                    Application development
+                  </Link>
                 </li>
                 <li>
-                  <Link>Graphic design</Link>
+                  <Link to={"/services/graphic-design"}>Graphic design</Link>
                 </li>
                 <li>
-                  <Link>Events</Link>
+                  <Link to={"/events"}>Events</Link>
                 </li>
               </ul>
             </div>
@@ -59,16 +61,16 @@ function Footer() {
               <h2>Company</h2>
               <ul>
                 <li>
-                  <Link>Our history</Link>
+                  <Link to={"/about"}>Our history</Link>
                 </li>
                 <li>
-                  <Link>Our mission</Link>
+                  <Link to={"/about/mission"}>Our mission</Link>
                 </li>
                 <li>
-                  <Link>Our vision</Link>
+                  <Link to={"/about/vision"}>Our vision</Link>
                 </li>
                 <li>
-                  <Link>Our core values</Link>
+                  <Link to={"/about/values"}>Our core values</Link>
                 </li>
               </ul>
             </div>
@@ -76,10 +78,10 @@ function Footer() {
               <h2>Support</h2>
               <ul>
                 <li>
-                  <Link>Contact us</Link>
+                  <Link to={"/contact"}>Contact us</Link>
                 </li>
                 <li>
-                  <Link>Handles</Link>
+                  <Link to={"/contact"}>Handles</Link>
                 </li>
               </ul>
             </div>

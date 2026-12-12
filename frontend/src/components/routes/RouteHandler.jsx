@@ -7,27 +7,27 @@ const ROUTE_META = {
     description: "",
   },
   "/about": {
-    title: "About us",
+    title: "Radah Softwares - About us",
     description: "",
   },
   "/services": {
-    title: "Our services",
+    title: "Radah Softwares - Our services",
     description: "",
   },
   "/classes": {
-    title: "Classes",
+    title: "Radah Softwares - Classes",
     description: "",
   },
   "/events": {
-    title: "Radah events",
+    title: "Radah Softwares - Radah events",
     description: "",
   },
   "/contact": {
-    title: "Contact us",
+    title: "Radah Softwares - Contact us",
     description: "",
   },
   "/policies": {
-    title: "Our policies",
+    title: "Radah Softwares - Our policies",
     description: "",
   },
 };

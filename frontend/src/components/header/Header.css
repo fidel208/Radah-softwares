@@ -51,7 +51,8 @@ header nav {
   align-items: center;
   justify-content: space-between;
 }
-header nav a {
+.header-links > a,
+.nav-item > a {
   display: flex;
   flex-direction: row;
   padding: 10px;
@@ -188,11 +189,20 @@ header nav a.active {
 .classes-dropdown-links a,
 .events-dropdown-links a {
   color: #03203d;
+  padding: 10px;
 }
 .about-dropdown-links a:hover,
 .services-dropdown-links a:hover,
 .classes-dropdown-links a:hover,
 .events-dropdown-links a:hover {
+  background-color: #03203d;
+  color: white;
+  border-radius: 5px;
+}
+.about-dropdown-links a.focus,
+.services-dropdown-links a.focue,
+.classes-dropdown-links a.focus,
+.events-dropdown-links a.focus {
   background-color: #03203d;
   color: white;
   border-radius: 5px;
