@@ -8,7 +8,7 @@ function Connect() {
       <section>
         <div className="connect">
           <p id="connect-top">
-            <b>Have an idea? Let's connect</b>
+            <b>Have an idea in mind?</b>
           </p>
           <p id="connect-sent">
             Let us turn our vision into a powerful, reliable software

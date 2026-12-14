@@ -12,15 +12,16 @@ function Footer() {
               <h2>Subscribe</h2>
               <p>Get the latest news and offers delivered to your inbox.</p>
             </div>
-            <span className="sub-cont">
+            <form className="sub-cont">
               <input
                 type="email"
                 name="sub-email"
                 id="sub-email"
                 placeholder="your@email.com"
+                required
               />
-              <button>Subscribe</button>
-            </span>
+              <button type="submit">Subscribe</button>
+            </form>
           </div>
           <div className="footer-links">
             <div className="links-1">
