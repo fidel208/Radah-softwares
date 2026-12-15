@@ -70,8 +70,8 @@ function Home() {
               </span>
             </span>
             <div className="work-words">
-              <h2>5+</h2>
-              <p>Built softwares</p>
+              <h2>10+</h2>
+              <p>Projects completed</p>
             </div>
           </span>
           <span>
@@ -89,8 +89,8 @@ function Home() {
             <h3>WHAT WE OFFER</h3>
             <p id="offer-head-2">We build more than softwares</p>
             <p>
-              From custom web applications and mobile applications to cleam
-              UI/UX designs.
+              From custom web applications and mobile applications to clean
+              UI/UX designs and tech classes.
             </p>
           </div>
           <div className="home-services">

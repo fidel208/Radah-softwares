@@ -62,16 +62,13 @@ function Footer() {
               <h2>Company</h2>
               <ul>
                 <li>
-                  <Link to={"/about"}>Our history</Link>
+                  <Link to={"/about"}>About us</Link>
                 </li>
                 <li>
-                  <Link to={"/about/mission"}>Our mission</Link>
+                  <Link to={"/about/journey"}>Our journey</Link>
                 </li>
                 <li>
-                  <Link to={"/about/vision"}>Our vision</Link>
-                </li>
-                <li>
-                  <Link to={"/about/values"}>Our core values</Link>
+                  <Link to={"/about/team"}>Our team</Link>
                 </li>
               </ul>
             </div>

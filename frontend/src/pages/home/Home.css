@@ -9,7 +9,7 @@
   height: 92dvh;
   width: 100%;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+    linear-gradient(rgba(1, 13, 26, 0.8), rgb(1, 13, 26, 0.8)),
     url(../../../public/home-bg.jpg);
   background-position: center;
   background-size: cover;

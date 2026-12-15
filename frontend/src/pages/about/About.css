@@ -1,0 +1,118 @@
+.about {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.about-us-top {
+  width: 100%;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(3, 23, 44, 0.8), rgb(3, 23, 44, 0.8)),
+    url(../../../public/About-bg.jpeg);
+  background-position: center;
+  background-size: cover;
+  color: white;
+}
+.about-us-top h1 {
+  font-size: 50px;
+  text-align: center;
+  margin: 0;
+}
+.about-us-top p {
+  max-width: 800px;
+  text-align: center;
+  font-size: 20px;
+}
+.about-history {
+  width: 1200px;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.history-desc {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+.mission-vission {
+  width: 1200px;
+  height: 40dvh;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 30px;
+}
+.mission,
+.vission {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  height: 200px;
+}
+.mission {
+  background-color: white;
+  box-shadow: 0 0 5px #c7c8ca;
+  border-radius: 10px;
+}
+.vission {
+  background-color: #03203d;
+  color: white;
+  border-radius: 10px;
+}
+#mission-icon,
+#vission-icon {
+  height: 50px;
+  width: 50px;
+  background-color: #e0f2ff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #639cc5;
+  font-size: 20px;
+}
+.core-values {
+  width: 1200px;
+  height: 50dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 0;
+}
+.core-values-cont {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  justify-content: space-between;
+}
+.core-value {
+  height: 300px;
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 0 2px #03203d;
+  border-radius: 12px;
+  border-top: solid 5px #639cc5;
+  transition: all 0.4s ease-in-out;
+}
+.core-value:hover {
+  transform: translateY(-10px);
+}

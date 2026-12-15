@@ -10,9 +10,8 @@ import Events from "./pages/events/Events";
 import Contact from "./pages/contact/Contact";
 import NotFound from "./pages/notFound/NotFound";
 import Policies from "./pages/policies/Policies";
-import Vision from "./pages/about/vision/Vision";
-import Mission from "./pages/about/mission/Mission";
-import Values from "./pages/about/values/Values";
+import Team from "./pages/about/team/Team";
+import Journey from "./pages/about/journey/Journey";
 import WebDev from "./pages/services/web/WebDev";
 import AppDev from "./pages/services/app/AppDev";
 import Graphic from "./pages/services/graphic/Graphic";
@@ -44,9 +43,8 @@ const router = createBrowserRouter([
         path: "/about",
         element: <About />,
         children: [
-          { path: "vision", element: <Vision /> },
-          { path: "mission", element: <Mission /> },
-          { path: "values", element: <Values /> },
+          { path: "journey", element: <Journey /> },
+          { path: "team", element: <Team /> },
         ],
       },
       {

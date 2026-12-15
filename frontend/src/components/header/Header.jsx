@@ -124,9 +124,8 @@ function Header() {
                 </span>
               </NavLink>
               <div className="about-dropdown-links">
-                <Link to={"/about/mission"}>Our mission</Link>
-                <Link to={"/about/vision"}>Our vision</Link>
-                <Link to={"/about/values"}>Our core values</Link>
+                <Link to={"/about/journey"}>Our journey</Link>
+                <Link to={"/about/team"}>Our Team</Link>
               </div>
             </div>
             <div className="nav-item">
