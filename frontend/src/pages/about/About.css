@@ -5,6 +5,10 @@
   justify-content: center;
   align-items: center;
 }
+.about h2 {
+  font-size: 18px;
+  color: #e32f33;
+}
 .about-us-top {
   width: 100%;
   height: 600px;
@@ -14,7 +18,7 @@
   align-items: center;
   background:
     linear-gradient(rgba(3, 23, 44, 0.8), rgb(3, 23, 44, 0.8)),
-    url(../../../public/About-bg.jpeg);
+    url(../../../About-bg.jpeg);
   background-position: center;
   background-size: cover;
   color: white;
@@ -35,16 +39,44 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  height: 70dvh;
+  justify-content: center;
+}
+.about-history-words p {
+  font-size: 30px;
+  font-weight: 600;
 }
 .history-desc {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  gap: 50px;
   width: 100%;
+}
+.history-left {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 20px;
+}
+.history-right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #e32f33;
+  background-color: #fff2f2;
+  width: 400px;
+  height: auto;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.history-right h3 {
+  font-size: 50px;
+  margin: 0;
 }
 .mission-vission {
   width: 1200px;
-  height: 40dvh;
   padding: 100px 0;
   display: flex;
   flex-direction: row;
@@ -52,26 +84,27 @@
   gap: 30px;
 }
 .mission,
-.vission {
+.vision {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
   padding: 20px;
-  height: 200px;
+  height: auto;
+  width: 45%;
 }
 .mission {
   background-color: white;
   box-shadow: 0 0 5px #c7c8ca;
   border-radius: 10px;
 }
-.vission {
+.vision {
   background-color: #03203d;
   color: white;
   border-radius: 10px;
 }
 #mission-icon,
-#vission-icon {
+#vision-icon {
   height: 50px;
   width: 50px;
   background-color: #e0f2ff;
@@ -81,6 +114,24 @@
   justify-content: center;
   color: #639cc5;
   font-size: 20px;
+}
+.mission-words,
+.vision-words {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  text-align: left;
+}
+.mission-words h3,
+.vision-words h3 {
+  font-size: 22px;
+}
+.mission-words p {
+  color: rgb(78, 77, 77);
+}
+.vision-words p {
+  color: rgb(218, 211, 211);
 }
 .core-values {
   width: 1200px;
@@ -93,26 +144,114 @@
   text-align: center;
   padding: 100px 0;
 }
+.core-values-top p {
+  font-size: 30px;
+  font-weight: 600;
+}
 .core-values-cont {
   width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 30px;
+  gap: 20px;
   justify-content: space-between;
 }
 .core-value {
-  height: 300px;
+  height: auto;
+  padding: 20px;
   display: flex;
-  flex-grow: 1;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  gap: 15px;
+  width: 300px;
+  flex-grow: 1;
   gap: 10px;
   box-shadow: 0 0 2px #03203d;
   border-radius: 12px;
-  border-top: solid 5px #639cc5;
+  border-left: solid 5px #639cc5;
   transition: all 0.4s ease-in-out;
 }
 .core-value:hover {
   transform: translateY(-10px);
+}
+#core-value-icon {
+  height: 50px;
+  width: 50px;
+  background-color: #e0f2ff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #639cc5;
+  font-size: 20px;
+}
+.core-value-words {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+  text-align: left;
+}
+.core-value-words h3 {
+  font-size: 22px;
+}
+.core-value-words p {
+  color: rgb(78, 77, 77);
+}
+
+@media (max-width: 1024px) {
+  .about-us-top h1 {
+    font-size: 40px;
+  }
+  .about-history,
+  .mission-vission,
+  .core-values {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us-top {
+    height: 90dvh;
+  }
+  .about-us-top h1 {
+    font-size: 30px;
+  }
+  .about-history,
+  .mission-vission,
+  .core-values {
+    width: 95%;
+    height: auto;
+  }
+  .history-desc {
+    flex-direction: column;
+  }
+  .history-left {
+    width: 100%;
+    font-size: 18px;
+  }
+  .history-right {
+    height: 200px;
+    width: 95%;
+  }
+  .about-history-words p,
+  .core-values-top p {
+    font-size: 25px;
+  }
+  .history-right h3 {
+    font-size: 40px;
+  }
+  .mission-vission {
+    flex-direction: column;
+    padding: 0;
+  }
+  .mission,
+  .vision {
+    width: 90%;
+  }
+  .core-values-cont {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .core-value {
+    width: 85%;
+  }
 }

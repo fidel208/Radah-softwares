@@ -1,7 +1,12 @@
 import React from "react";
+import NotDeveloped from "../../../components/notDeveloped/NotDeveloped";
 
 function Team() {
-  return <div>Team</div>;
+  return (
+    <>
+      <NotDeveloped />
+    </>
+  );
 }
 
 export default Team;

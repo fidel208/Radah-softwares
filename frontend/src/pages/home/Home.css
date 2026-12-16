@@ -10,7 +10,7 @@
   width: 100%;
   background-image:
     linear-gradient(rgba(1, 13, 26, 0.8), rgb(1, 13, 26, 0.8)),
-    url(../../../public/home-bg.jpg);
+    url(../../../home-bg.jpg);
   background-position: center;
   background-size: cover;
   color: white;
@@ -146,7 +146,7 @@
 }
 .offer-top h3 {
   font-size: 18px;
-  color: #639cc5;
+  color: #e32f33;
 }
 #offer-head-2 {
   font-size: 35px;
@@ -208,6 +208,9 @@
 @media (max-width: 1024px) {
   .home-top h1 {
     font-size: 50px;
+  }
+  .home-top-words {
+    padding-top: 300px;
   }
   .our-work {
     width: 900px;

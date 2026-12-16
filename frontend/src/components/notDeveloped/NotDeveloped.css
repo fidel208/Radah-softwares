@@ -1,0 +1,23 @@
+.not-developed {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80dvh;
+}
+.not-developed h1 {
+  font-size: 40px;
+  color: #333;
+}
+
+@media (max-width: 1024px) {
+  .not-developed h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .not-developed h1 {
+    font-size: 25px;
+  }
+}

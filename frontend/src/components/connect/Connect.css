@@ -46,4 +46,7 @@ section {
   .connect {
     width: 95%;
   }
+  #connect-top {
+    font-size: 30px;
+  }
 }
