@@ -117,16 +117,7 @@ function Header() {
           <nav className="header-links">
             <NavLink to={"/"}>Home</NavLink>
             <div className="nav-item">
-              <NavLink to={"/about"}>
-                About{" "}
-                <span className="material-symbols-outlined dropdown-arrow">
-                  keyboard_arrow_down
-                </span>
-              </NavLink>
-              <div className="about-dropdown-links">
-                <Link to={"/about/journey"}>Our journey</Link>
-                <Link to={"/about/team"}>Our Team</Link>
-              </div>
+              <NavLink to={"/about"}>About </NavLink>
             </div>
             <div className="nav-item">
               <NavLink to={"/services"}>

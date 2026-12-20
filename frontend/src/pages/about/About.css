@@ -75,6 +75,7 @@
   font-size: 50px;
   margin: 0;
 }
+
 .mission-vission {
   width: 1200px;
   padding: 100px 0;
@@ -82,6 +83,10 @@
   flex-direction: row;
   justify-content: space-between;
   gap: 30px;
+}
+.mission-vission .scroll-reveal {
+  flex-grow: 1;
+  display: flex;
 }
 .mission,
 .vision {
@@ -91,7 +96,7 @@
   gap: 10px;
   padding: 20px;
   height: auto;
-  width: 45%;
+  width: 100%;
 }
 .mission {
   background-color: white;
@@ -134,6 +139,13 @@
   color: rgb(218, 211, 211);
 }
 .core-values {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+}
+.core-values .scroll-reveal {
   width: 1200px;
   height: 50dvh;
   display: flex;
@@ -203,7 +215,7 @@
   }
   .about-history,
   .mission-vission,
-  .core-values {
+  .core-values .scroll-reveal {
     width: 90%;
   }
 }
@@ -246,10 +258,16 @@
   .mission,
   .vision {
     width: 90%;
+    height: auto;
+  }
+  .core-values .scroll-reveal {
+    width: 100%;
+    height: auto;
+    padding: 100px 0;
   }
   .core-values-cont {
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
   }
   .core-value {
     width: 85%;

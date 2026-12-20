@@ -64,12 +64,6 @@ function Footer() {
                 <li>
                   <Link to={"/about"}>About us</Link>
                 </li>
-                <li>
-                  <Link to={"/about/journey"}>Our journey</Link>
-                </li>
-                <li>
-                  <Link to={"/about/team"}>Our team</Link>
-                </li>
               </ul>
             </div>
             <div className="support-links">

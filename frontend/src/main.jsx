@@ -42,20 +42,15 @@ const router = createBrowserRouter([
       {
         path: "/about",
         element: <About />,
-        children: [
-          { path: "journey", element: <Journey /> },
-          { path: "team", element: <Team /> },
-        ],
+        children: [{ path: "team", element: <Team /> }],
       },
       {
         path: "/services",
         element: <Services />,
-        children: [
-          { path: "web-development", element: <WebDev /> },
-          { path: "app-development", element: <AppDev /> },
-          { path: "graphic-design", element: <Graphic /> },
-        ],
       },
+      { path: "/services/web-development", element: <WebDev /> },
+      { path: "/services/app-development", element: <AppDev /> },
+      { path: "/services/graphic-design", element: <Graphic /> },
       {
         path: "/classes",
         element: <Classes />,
